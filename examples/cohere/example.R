@@ -5,7 +5,7 @@ db <- dbConnect(RPostgres::Postgres(), dbname="pgvector_example")
 
 invisible(dbExecute(db, "CREATE EXTENSION IF NOT EXISTS vector"))
 invisible(dbExecute(db, "DROP TABLE IF EXISTS documents"))
-invisible(dbExecute(db, "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(1536))"))
+invisible(dbExecute(db, "CREATE TABLE documents (id bigserial PRIMARY KEY, content text, embedding bit(2048))"))
 
 toBits <- function(ubinary) {
   paste0(sapply(ubinary, function(v) { rev(as.integer(intToBits(v)[1:8])) }), collapse="")
@@ -16,7 +16,7 @@ embed <- function(texts, inputType) {
   token <- Sys.getenv("CO_API_KEY")
   data <- list(
     texts=texts,
-    model="embed-v4.0",
+    model="embed-v5.0-pro",
     input_type=inputType,
     embedding_types=list("ubinary")
   )
